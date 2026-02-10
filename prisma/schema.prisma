@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Enums are not supported in SQLite, so we use String fields with validation
+
+model Player {
+  id            Int       @id @default(autoincrement())
+  name          String
+  cardImageUrl  String?   // ⭐ Pre-made FIFA card image (the full visual)
+  photoUrl      String    // Legacy/fallback photo
+  position      String    // GK, DEF, MID, FWD
+  overallRating Int
+  cardType      String    // GOLD, SILVER, BRONZE, ICONIC
+  basePrice     Int
+  soldPrice     Int?
+  status        String    @default("UPCOMING") // UPCOMING, LIVE, SOLD, UNSOLD
+  teamId        Int?
+  revealOrder   Int
+  isShowcased   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+
+  // Optional stats (for filtering/sorting only - visual stats baked into card image)
+  pace          Int?
+  shooting      Int?
+  passing       Int?
+  dribbling     Int?
+  defending     Int?
+  physical      Int?
+
+  // Relations
+  team              Team?         @relation("TeamPlayers", fields: [teamId], references: [id])
+  captainOf         Team?         @relation("TeamCaptain")
+  transactions      Transaction[]
+
+  @@index([status])
+  @@index([revealOrder])
+  @@index([teamId])
+  @@index([position])
+}
+
+
+model Team {
+  id              Int       @id @default(autoincrement())
+  name            String
+  logoUrl         String
+  primaryColor    String
+  secondaryColor  String
+  captainId       Int?      @unique
+  budgetRemaining Int
+  budgetTotal     Int
+  createdAt       DateTime  @default(now())
+
+  // Relations
+  captain           Player?        @relation("TeamCaptain", fields: [captainId], references: [id])
+  players           Player[]       @relation("TeamPlayers")
+  transactions      Transaction[]
+
+  @@index([name])
+}
+
+model Transaction {
+  id        Int      @id @default(autoincrement())
+  playerId  Int
+  teamId    Int
+  soldPrice Int
+  timestamp DateTime @default(now())
+
+  // Relations
+  player Player @relation(fields: [playerId], references: [id])
+  team   Team   @relation(fields: [teamId], references: [id])
+
+  @@index([timestamp])
+  @@index([teamId])
+}
+

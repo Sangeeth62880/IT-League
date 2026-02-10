@@ -1,0 +1,26 @@
+<svg width="240" height="340" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a2a4a"/>
+      <stop offset="100%" style="stop-color:#0a1628"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Card background -->
+  <rect width="240" height="340" rx="12" fill="url(#cardGrad)"/>
+  
+  <!-- Border -->
+  <rect x="8" y="8" width="224" height="324" rx="8" fill="none" stroke="#3a4a6a" stroke-width="1"/>
+  
+  <!-- Center icon -->
+  <circle cx="120" cy="150" r="50" fill="#2a3a5a"/>
+  <text x="120" y="165" text-anchor="middle" font-size="40">📷</text>
+  
+  <!-- Text -->
+  <text x="120" y="240" text-anchor="middle" fill="#6a7a9a" font-family="Arial" font-size="14">
+    No Image
+  </text>
+  <text x="120" y="260" text-anchor="middle" fill="#4a5a7a" font-family="Arial" font-size="12">
+    Upload a card image
+  </text>
+</svg>

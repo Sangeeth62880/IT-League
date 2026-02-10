@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+:root {
+  /* FIFA Theme Colors */
+  --background-dark: #0a0e1a;
+  --background-secondary: #1a1f3a;
+  --gold: #d4af37;
+  --fifa-gold: #ffd700;
+  --silver: #c0c0c0;
+  --bronze: #cd7f32;
+  --cyan-glow: #00e5ff;
+  --success-green: #00e676;
+  --danger-red: #ff1744;
+  --text-primary: #ffffff;
+  --text-secondary: #8892b0;
+
+  /* Font families */
+  --font-oswald: var(--font-oswald);
+  --font-teko: var(--font-teko);
+  --font-inter: var(--font-inter);
+  --font-orbitron: var(--font-orbitron);
+}
+
+@theme inline {
+  /* Colors */
+  --color-background-dark: var(--background-dark);
+  --color-background-secondary: var(--background-secondary);
+  --color-gold: var(--gold);
+  --color-fifa-gold: var(--fifa-gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-success-green: var(--success-green);
+  --color-danger-red: var(--danger-red);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  /* Fonts */
+  --font-heading: var(--font-oswald);
+  --font-display: var(--font-teko);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-orbitron);
+}
+
+/* Global body styles */
+body {
+  background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-secondary) 100%);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fifa-gold);
+}
+
+/* Card type gradients */
+.card-gold {
+  background: radial-gradient(ellipse at center, #d4af37 0%, #8b6914 100%);
+}
+
+.card-silver {
+  background: radial-gradient(ellipse at center, #e8e8e8 0%, #8a8a8a 100%);
+}
+
+.card-bronze {
+  background: radial-gradient(ellipse at center, #cd7f32 0%, #8b4513 100%);
+}
+
+.card-iconic {
+  background: linear-gradient(135deg, #0a1628 0%, #162447 100%);
+  border: 2px solid var(--cyan-glow);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.1);
+}
+
+/* Glow effects */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.4), 0 0 40px rgba(0, 229, 255, 0.2);
+}
+
+/* Text gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--fifa-gold) 0%, var(--gold) 50%, #fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Holographic shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.holographic-shimmer {
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 25%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0.1) 75%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+/* Pulse animation for timer */
+@keyframes pulse-urgent {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.pulse-urgent {
+  animation: pulse-urgent 0.5s ease-in-out infinite;
+}
+
+/* Float animation for cards */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.float-animation {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Stat bar fill animation */
+@keyframes fill-bar {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-fill {
+  animation: fill-bar 0.4s ease-out forwards;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(10, 14, 26, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Button hover glow */
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Input focus glow */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* Button micro-interactions */
+button,
+a.btn,
+[role="button"] {
+  transition: transform 100ms ease, box-shadow 200ms ease;
+}
+
+button:active:not(:disabled),
+a.btn:active,
+[role="button"]:active {
+  transform: scale(0.95);
+}
+
+/* Gold CTA button glow on hover */
+.btn-gold:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+/* Loading shimmer animation (global) */
+@keyframes loading-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.loading-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      transparent 100%);
+  animation: loading-shimmer 1.5s infinite;
+}
+
+/* GPU-accelerated animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+/* LANDING PAGE STYLES */
+
+/* Hero Gradient Background */
+.bg-hero-gradient {
+  background: radial-gradient(ellipse at 50% 0%, #111833 0%, #0a0e1a 50%, #050810 100%);
+}
+
+/* Grid Lines & Animation */
+.bg-grid-lines {
+  background-image: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 79px,
+      rgba(212, 175, 55, 0.05) 80px);
+  background-size: 100% 80px;
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position-y: 0px;
+  }
+
+  100% {
+    background-position-y: 80px;
+  }
+}
+
+.animate-grid-drift {
+  animation: grid-drift 8s infinite linear;
+}
+
+/* Title Text Gradient */
+.title-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #ffd700 40%, #d4af37 70%, #8b6914 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  /* Fallback */
+}
+
+/* Perspective Utilities */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Rotate Utilities */
+.-rotate-x-12 {
+  transform: rotateX(-12deg);
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 768px) {
+  .mobile-full-width {
+    width: 100% !important;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  .mobile-text-sm {
+    font-size: 0.875rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-xs-hidden {
+    display: none !important;
+  }
+
+  .mobile-xs-full {
+    width: 100% !important;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Minimum tap target sizes for accessibility */
+.tap-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Ensure minimum text size on mobile */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .text-xs {
+    font-size: 11px !important;
+  }
+}
